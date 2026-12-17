@@ -407,6 +407,8 @@ async function guardarFactura(e) {
     btnGuardar.innerText = 'Guardar';
     return;
   }
+  // Se permiten bases negativas para abonos, devoluciones y facturas rectificativas.
+  // Las cuotas de IVA/IRPF y el total conservan automáticamente el signo de la base.
   const base = parseFloat(document.getElementById('facturaBase').value) || 0;
   const ivaPct = parseFloat(document.getElementById('facturaIvaPct').value) || 0;
   const irpfPct = parseFloat(document.getElementById('facturaIrpfPct').value) || 0;
@@ -414,9 +416,9 @@ async function guardarFactura(e) {
   const tercero = document.getElementById('facturaTercero').value.trim();
   const nif = document.getElementById('facturaNif').value.trim();
   if (!fecha || Number.isNaN(Date.parse(fecha)) || !numero || !tercero || !nif ||
-      !Number.isFinite(base) || base < 0 || !Number.isFinite(ivaPct) ||
+      !Number.isFinite(base) || !Number.isFinite(ivaPct) ||
       !Number.isFinite(irpfPct) || ivaPct < 0 || ivaPct > 100 || irpfPct < 0 || irpfPct > 100) {
-    alert('Revisa los datos: fecha, número, tercero, NIF, base e impuestos deben ser válidos.');
+    alert('Revisa los datos: fecha, número, tercero, NIF, base e impuestos deben ser válidos. La base puede ser negativa para registrar una rectificativa o devolución.');
     btnGuardar.disabled = false;
     btnGuardar.innerText = 'Guardar';
     return;
